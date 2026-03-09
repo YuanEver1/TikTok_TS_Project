@@ -1,0 +1,45 @@
+{
+  "created_at_utc": "2026-03-09T04:10:04.112266+00:00",
+  "task": "binary_toxicity_classification",
+  "input_column": "comment_text",
+  "target_column": "is_toxic",
+  "source_data": "/Users/yuancao/Desktop/TikTok_TS_Project/train.csv",
+  "rows_total_in_train_csv": 159571,
+  "rows_used_for_training_pipeline": 20000,
+  "class_distribution_used": {
+    "toxic_ratio": 0.1017,
+    "non_toxic_ratio": 0.8983
+  },
+  "split": {
+    "train_size": 16000,
+    "validation_size": 4000,
+    "test_size_ratio": 0.2,
+    "random_state": 42
+  },
+  "model": {
+    "pipeline": "TfidfVectorizer + LogisticRegression",
+    "vectorizer_params": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3,
+      "max_df": 0.95,
+      "max_features": 50000,
+      "sublinear_tf": true
+    },
+    "classifier_params": {
+      "solver": "liblinear",
+      "class_weight": "balanced",
+      "max_iter": 1000,
+      "random_state": 42
+    }
+  },
+  "metrics": {
+    "accuracy": 0.93525,
+    "precision": 0.6644444444444444,
+    "recall": 0.7346437346437347,
+    "f1": 0.6977829638273045,
+    "roc_auc": 0.9435022781808199
+  }
+}
